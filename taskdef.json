@@ -1,0 +1,28 @@
+Since I ran into this problem today and it took a few hours to figure out, I'll make it easy for everyone else who is having the same issue. Simply execute this command 
+in your AWS CLI aws iam create-service-linked-role --aws-service-name ecs.amazonaws.com, 
+then use the newly created role's Arn within the ExecutionRoleArn property of your AWS::ECS::TaskDefinition
+
+{
+    "executionRoleArn": "arn:aws:iam::626716205533:role/ecsTaskExecutionRole",
+    "containerDefinitions": [
+        {
+            "name": "sample-website",
+            "image": "<IMAGE1_NAME>",
+            "essential": true,
+            "portMappings": [
+                {
+                    "hostPort": 80,
+                    "protocol": "tcp",
+                    "containerPort": 80
+                }
+            ]
+        }
+    ],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "networkMode": "awsvpc",
+    "cpu": "256",
+    "memory": "512",
+    "family": "ecs-lab"
+}
